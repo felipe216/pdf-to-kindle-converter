@@ -1,0 +1,40 @@
+[project]
+name = "pdf-to-kindle-converter"
+version = "0.1.0"
+description = "Local GPU-accelerated digital PDF to Kindle-native EPUB 3 converter for technical theology and historical books"
+readme = "README.md"
+requires-python = ">=3.11,<3.14"
+dependencies = [
+    "docling>=2.20.0",
+    "pillow>=11.0.0",
+    "pydantic>=2.10.0",
+    "pymupdf>=1.25.0",
+    "rich>=13.9.0",
+    "typer>=0.15.0",
+]
+
+[project.scripts]
+pdf2kindle = "pdf_to_kindle.cli:app"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3.0",
+    "ruff>=0.9.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/pdf_to_kindle"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
